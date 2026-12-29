@@ -67,7 +67,7 @@
     <!-- ============================== TÜRKÇE ============================== -->
     <section id="tr" lang="tr">
         <h1>FlowDM Mobil Uygulaması Gizlilik Politikası</h1>
-        <p class="updated">Son güncelleme: 28 Aralık 2026</p>
+        <p class="updated">Son güncelleme: 29 Aralık 2026</p>
 
         <h2>1. AMAÇ VE KAPSAM</h2>
         <p>
@@ -118,15 +118,21 @@
             <li><strong>Cihazda tutulan veriler:</strong> oturum anahtarları (iOS Keychain / Android Keystore ile
                 şifreli), "Beni hatırla" seçiliyse son kullanıcı adı, açılan dosyaların geçici kopyaları (bir gün sonra
                 silinir) ve profil fotoğraflarının önbelleği.</li>
+            <li><strong>Anlık bildirim verileri:</strong> bildirimlere izin verdiyseniz, Uygulamanın cihazınızdaki
+                kurulumunu tanıtan ve Firebase'in verdiği Kurulum Kimliği (Firebase Installation ID), cihazın platformu
+                (Android / iOS) ve Uygulamanın sürümü; bildirim kategorisi tercihleriniz ile günlük zaman girişi
+                hatırlatmasının açık olup olmadığı ve saati. Bunlar hesabınızla birlikte kurumun FlowDM sunucusunda
+                tutulur.</li>
             <li><strong>Güvenlik verileri:</strong> Uygulamanın güvenli bir cihazda çalışıp çalışmadığını denetleyen
                 kontrollerin sonuçları ve bu kontrollerin gerektirdiği cihaz bilgileri (bkz. 7. madde).</li>
         </ul>
         <div class="panel">
             Uygulama cihazın konumunu (GPS), rehberini, takvimini, web tarama geçmişini ve reklam kimliğini toplamaz.
             Kamera ve galeri yalnızca kullanıcı fotoğraf eklemeyi seçtiğinde kullanılır; mikrofonla ses kaydı yapılmaz.
-            Uygulamada reklam, analiz (istatistik) veya hata raporlama hizmeti bulunmaz ve anlık bildirim (push)
-            hizmeti kullanılmaz; bildirimler kurumun FlowDM sunucusundan okunur. Kişisel veriler reklam, pazarlama veya
-            profilleme amacıyla kullanılmaz ve satılmaz.
+            Uygulamada reklam, analiz (istatistik) veya hata raporlama hizmeti bulunmaz. Anlık bildirim (push) hizmeti
+            yalnızca giriş yapıp bildirimlere izin verdiğinizde kullanılır; o zamana kadar bu hizmete hiçbir veri
+            gönderilmez (bkz. 7. madde). Kişisel veriler reklam, pazarlama veya profilleme amacıyla kullanılmaz ve
+            satılmaz.
         </div>
 
         <h2>4. İŞLEME AMAÇLARI VE HUKUKİ SEBEPLER</h2>
@@ -136,7 +142,8 @@
             <li>doküman, süreç, görev, toplantı ve iş geliştirme işlerinin yürütülmesi,</li>
             <li>izin, avans ve İK formu süreçlerinin yürütülmesi ve onaylanması,</li>
             <li>çalışma sürelerinin kaydedilmesi ve raporlanması,</li>
-            <li>kullanıcılara iş akışlarıyla ilgili bildirimlerin gösterilmesi,</li>
+            <li>kullanıcılara iş akışlarıyla ilgili bildirimlerin Uygulamada ve, izin verildiyse, anlık bildirim olarak
+                gösterilmesi; seçilen saatte günlük zaman girişi hatırlatması gönderilmesi,</li>
             <li>Uygulamanın, verilerin ve cihazın güvenliğinin sağlanması, yetkisiz erişimin ve kötüye kullanımın önlenmesi.</li>
         </ul>
         <p>
@@ -164,6 +171,12 @@
             yöneticisine ya da insan kaynakları birimine başvurabilirsiniz. Uygulamada oturumu kapatmak cihazdaki
             oturum anahtarlarını siler; Uygulamayı kaldırmak cihazda tuttuğu tüm verileri siler.
         </p>
+        <p>
+            Cihazın anlık bildirim kaydı (Kurulum Kimliği), oturumu kapattığınızda ya da telefonun ayarlarından bildirim
+            iznini kapattıktan sonra Uygulamayı açtığınızda sunucudan silinir. Uygulama kaldırıldığında Firebase bu
+            kurulumu artık tanımaz; kayıt, sunucunun bu cihaza ilk gönderim denemesinde silinir. Bildirim tercihleri ve
+            zaman girişi hatırlatması seçimi hesapla birlikte saklanır.
+        </p>
 
         <h2>7. VERİLERİN AKTARILMASI</h2>
         <p>
@@ -171,13 +184,23 @@
             rol ve yetkilere göre yalnızca ilgili kişilerle (ör. izin talebi için yönetici ve İK) paylaşılır. Kurumun
             sunucusu, iş akışlarıyla ilgili e-postaları kurumun kendi e-posta sunucusu üzerinden gönderebilir.
         </p>
-        <p>Uygulamada kullanılan tek üçüncü taraf hizmet şudur:</p>
+        <p>Uygulamada kullanılan üçüncü taraf hizmetler şunlardır:</p>
         <ul>
             <li><strong>Talsec freeRASP:</strong> Uygulamanın kurcalanmış, root veya jailbreak uygulanmış ya da güvenliği
                 bozulmuş bir cihazda çalışıp çalışmadığını denetlemek için kullanılır. Bu kapsamda güvenlik kontrolü
                 sonuçları, cihaz modeli ve işletim sistemi bilgileri, anonim uygulama ve cihaz kimliği ile IP adresinden
                 çıkarılan yaklaşık (ülke/şehir düzeyinde) konum ve ağ operatörü Talsec'e iletilebilir. Talsec sunucularının yurt dışında bulunabilmesi nedeniyle bu
                 veriler yurt dışına aktarılabilir; aktarım KVKK'nın 9. maddesindeki şartlar çerçevesinde yapılır.</li>
+            <li><strong>Firebase Cloud Messaging (Google):</strong> anlık bildirimleri cihazınıza ulaştırmak için
+                kullanılır; iPhone'larda bildirimler ayrıca Apple Push Notification Service (Apple) üzerinden iletilir.
+                Bu kapsamda Kurulum Kimliği, bildirimin başlığı ve kısa metni (en fazla 180 karakter; ör. size görev
+                atayan kişinin adı ve görevin konusu ya da bugün girdiğiniz çalışma süresi), açılacak sayfanın adresi,
+                bildirim kategorisi ve okunmamış bildirim sayısı Google'a, iPhone'larda ayrıca Apple'a iletilir. Google ve
+                Apple, bildirimi iletmek için cihazın IP adresi gibi teknik bilgileri de işleyebilir. Firebase'in analiz
+                (Analytics) hizmeti kullanılmaz. Bu hizmetlerin sunucuları yurt dışında bulunduğundan bu veriler yurt
+                dışına aktarılır; aktarım KVKK'nın 9. maddesindeki şartlar çerçevesinde yapılır. Bildirimleri istediğiniz
+                an telefonunuzun ayarlarından kapatabilir, Uygulamada Ayarlar → Anlık Bildirimler'den kategori bazında
+                seçebilirsiniz.</li>
         </ul>
         <p>Bunların dışında kişisel veriler yalnızca yasal bir yükümlülük olduğunda yetkili kurum ve kuruluşlarla paylaşılır.</p>
 
@@ -244,7 +267,7 @@
     <!-- ============================== ENGLISH ============================== -->
     <section id="en" lang="en">
         <h1>FlowDM Mobile App Privacy Policy</h1>
-        <p class="updated">Last updated: December 28, 2026</p>
+        <p class="updated">Last updated: December 29, 2026</p>
 
         <h2>1. PURPOSE AND SCOPE</h2>
         <p>
@@ -295,15 +318,19 @@
             <li><strong>Data kept on the device:</strong> session tokens (encrypted with iOS Keychain / Android Keystore),
                 your last user name if "Remember me" is on, temporary copies of opened files (deleted after one day) and
                 a cache of profile photos.</li>
+            <li><strong>Push notification data:</strong> if you allow notifications, the Firebase Installation ID that
+                identifies the App's installation on your device, the device platform (Android / iOS) and the App
+                version; your notification category choices and whether the daily time entry reminder is on and at what
+                time. These are kept with your account on the organization's FlowDM server.</li>
             <li><strong>Security data:</strong> the results of checks that verify the App runs on a secure device, and the
                 device details those checks need (see section 7).</li>
         </ul>
         <div class="panel">
             The App does not collect your device's location (GPS), contacts, calendar, browsing history or advertising ID.
             The camera and photo library are used only when you choose to add a photo; the microphone is not used to
-            record audio. The App contains no advertising, analytics or crash-reporting services and uses no push
-            notification service; notifications are read from your organization's FlowDM server. Personal data is not
-            used for advertising, marketing or profiling, and is not sold.
+            record audio. The App contains no advertising, analytics or crash-reporting services. The push notification
+            service is used only once you sign in and allow notifications; until then no data is sent to it (see
+            section 7). Personal data is not used for advertising, marketing or profiling, and is not sold.
         </div>
 
         <h2>4. PURPOSES AND LEGAL BASES</h2>
@@ -313,7 +340,8 @@
             <li>carry out document, process, task, meeting and business development work,</li>
             <li>run and approve leave, advance and HR form processes,</li>
             <li>record and report working time,</li>
-            <li>show you notifications about your workflows,</li>
+            <li>show you notifications about your workflows in the App and, if you allow it, as push notifications, and
+                send the daily time entry reminder at the time you choose,</li>
             <li>keep the App, the data and the device secure and prevent unauthorized access and misuse.</li>
         </ul>
         <p>
@@ -341,6 +369,12 @@
             organization's FlowDM administrator or human resources department. Signing out of the App deletes the session
             tokens on the device; uninstalling the App deletes all data it keeps on the device.
         </p>
+        <p>
+            The device's push registration (the Installation ID) is deleted from the server when you sign out, or when you
+            open the App after turning notifications off in your phone's settings. Once the App is uninstalled, Firebase
+            no longer recognizes the installation, and the server deletes the registration on its first attempt to send to
+            that device. Notification choices and the time entry reminder setting are kept with the account.
+        </p>
 
         <h2>7. SHARING AND TRANSFERS</h2>
         <p>
@@ -349,15 +383,25 @@
             for a leave request). The organization's server may send workflow e-mails through the organization's own mail
             server.
         </p>
-        <p>The only third-party service used in the App is:</p>
+        <p>The third-party services used in the App are:</p>
         <ul>
             <li><strong>Talsec freeRASP:</strong> used to check whether the App runs on a tampered, rooted, jailbroken or
                 otherwise compromised device. For this, the results of the security checks, the device model and
                 operating system details, an anonymous app instance and device identifier, and an approximate location and
                 network operator derived from the IP address (country/city level) may be sent to Talsec. As Talsec's servers may be located abroad, this data may be transferred outside
                 Türkiye; such transfers are made under the conditions in Article 9 of the KVKK.</li>
+            <li><strong>Firebase Cloud Messaging (Google):</strong> used to deliver push notifications to your device; on
+                iPhones notifications are also delivered through the Apple Push Notification service (Apple). For this,
+                the Installation ID, the notification's title and short text (up to 180 characters; for example the name
+                of the person who assigned you a task and its subject, or the working time you entered today), the address
+                of the page to open, the notification category and the number of unread notifications are sent to Google,
+                and on iPhones also to Apple. Google and Apple may also process technical details such as the device's IP
+                address to deliver the notification. Firebase Analytics is not used. As these services' servers are
+                located abroad, this data is transferred outside Türkiye; such transfers are made under the conditions in
+                Article 9 of the KVKK. You can turn notifications off at any time in your phone's settings, and choose
+                them by category in the App under Settings → Push Notifications.</li>
         </ul>
-        <p>Apart from this, personal data is shared with competent authorities only where there is a legal obligation.</p>
+        <p>Apart from these, personal data is shared with competent authorities only where there is a legal obligation.</p>
 
         <h2>8. SECURITY</h2>
         <ul>
